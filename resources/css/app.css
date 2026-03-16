@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --ink-950: #0f172a;
+        --ink-700: #334155;
+        --ink-500: #64748b;
+        --mist-100: #f1f5f9;
+        --mist-200: #e2e8f0;
+        --brand: #0f766e;
+        --brand-dark: #115e59;
+        --brand-soft: #ccfbf1;
+    }
+
+    * {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        font-family: 'Manrope', sans-serif;
+        color: var(--ink-950);
+        background:
+            radial-gradient(1200px 500px at 10% -5%, #ccfbf1 0%, transparent 60%),
+            radial-gradient(900px 420px at 95% 0%, #e0f2fe 0%, transparent 58%),
+            #f8fafc;
+    }
+}
+
+@layer components {
+    .text-display {
+        @apply text-4xl font-extrabold tracking-tight;
+    }
+
+    .text-heading-1 {
+        @apply text-3xl font-extrabold tracking-tight;
+    }
+
+    .text-heading-2 {
+        @apply text-2xl font-bold tracking-tight;
+    }
+
+    .text-heading-3 {
+        @apply text-xl font-semibold;
+    }
+
+    .text-body-lg {
+        @apply text-lg leading-relaxed;
+    }
+
+    .text-body {
+        @apply text-base leading-relaxed;
+    }
+
+    .text-body-sm {
+        @apply text-sm leading-relaxed;
+    }
+
+    .text-caption {
+        @apply text-xs uppercase tracking-widest text-slate-500;
+    }
+
+    .badge-spending {
+        @apply inline-flex items-center rounded-full border border-spending-200 bg-spending-100 px-2.5 py-1 text-xs font-medium text-spending-800;
+    }
+
+    .badge-savings {
+        @apply inline-flex items-center rounded-full border border-savings-200 bg-savings-100 px-2.5 py-1 text-xs font-medium text-savings-800;
+    }
+
+    .badge-investment {
+        @apply inline-flex items-center rounded-full border border-investment-200 bg-investment-100 px-2.5 py-1 text-xs font-medium text-investment-800;
+    }
+
+    .amount-spending {
+        @apply font-semibold text-spending-600;
+    }
+
+    .amount-savings {
+        @apply font-semibold text-savings-700;
+    }
+
+    .amount-investment {
+        @apply font-semibold text-investment-600;
+    }
+
+    .card {
+        @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-compact {
+        @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-lg px-4 py-2 font-semibold text-white transition-all duration-200;
+        background: var(--brand);
+    }
+
+    .btn-primary:hover {
+        background: var(--brand-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 20px rgba(15, 118, 110, 0.2);
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 font-semibold text-slate-900 transition-colors duration-200 hover:bg-slate-50;
+    }
+
+    .btn-spending {
+        @apply inline-flex items-center justify-center rounded-lg bg-spending-600 px-4 py-2 font-medium text-white transition-colors duration-200 hover:bg-spending-700;
+    }
+
+    .btn-savings {
+        @apply inline-flex items-center justify-center rounded-lg bg-savings-700 px-4 py-2 font-medium text-white transition-colors duration-200 hover:bg-savings-800;
+    }
+
+    .btn-investment {
+        @apply inline-flex items-center justify-center rounded-lg bg-investment-600 px-4 py-2 font-medium text-white transition-colors duration-200 hover:bg-investment-700;
+    }
+
+    .app-shell {
+        @apply min-h-screen;
+    }
+
+    .app-topbar {
+        @apply sticky top-0 z-40 border-b border-slate-200;
+        background: rgba(255, 255, 255, 0.84);
+        backdrop-filter: blur(8px);
+    }
+
+    .app-topbar-inner {
+        @apply py-3;
+    }
+
+    .app-main-surface {
+        @apply py-8 pb-24;
+    }
+
+    .app-bottom-nav {
+        @apply fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+    }
+
+    .auth-shell {
+        @apply min-h-screen py-8;
+    }
+
+    .auth-shell-center {
+        @apply flex items-center justify-center;
+    }
+
+    .auth-panel {
+        @apply rounded-2xl border border-slate-200 bg-white p-8 shadow-sm;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .progress-spending {
+        @apply h-2 rounded-full bg-spending-500 transition-all duration-300;
+    }
+
+    .progress-savings {
+        @apply h-2 rounded-full bg-savings-500 transition-all duration-300;
+    }
+
+    .progress-investment {
+        @apply h-2 rounded-full bg-investment-500 transition-all duration-300;
+    }
+}
+
+@layer utilities {
+    .section {
+        @apply py-8 md:py-12 lg:py-16;
+    }
+
+    .container-wide {
+        @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .container-narrow {
+        @apply mx-auto max-w-4xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .transition-smooth {
+        @apply transition-all duration-200 ease-in-out;
+    }
+
+    .fade-in {
+        animation: fadeIn 0.25s ease-in;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .focus-ring {
+        @apply focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2;
+    }
+
+    .divider {
+        @apply my-6 border-t border-neutral-200;
+    }
+
+    .divider-lg {
+        @apply my-8 border-t border-neutral-200;
+    }
+
+    .nav-tab-bottom {
+        @apply flex flex-1 flex-col items-center justify-center gap-1 px-2 py-2 font-medium text-slate-500 transition-all duration-200 hover:text-teal-700;
+    }
+
+    .nav-tab-bottom.active {
+        @apply text-teal-700;
+    }
+
+    .nav-tab-bottom.active svg {
+        @apply text-teal-700;
+    }
+
+    .alert-success {
+        @apply rounded-lg border border-savings-200 bg-savings-50 p-4 text-savings-800;
+    }
+
+    .alert-error {
+        @apply rounded-lg border border-spending-200 bg-spending-50 p-4 text-spending-800;
+    }
+}
