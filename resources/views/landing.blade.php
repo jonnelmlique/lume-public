@@ -74,6 +74,8 @@
             border-radius: 16px;
             background: var(--panel);
             backdrop-filter: blur(6px);
+            position: relative;
+            z-index: 40;
         }
 
         .header-inner {
@@ -82,6 +84,22 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            position: relative;
+        }
+
+        .nav-scrim {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            z-index: 30;
+        }
+
+        .nav-scrim.is-visible {
+            opacity: 1;
+            pointer-events: auto;
         }
 
         .brand {
@@ -109,6 +127,24 @@
             display: flex;
             align-items: center;
             gap: 8px;
+        }
+
+        .nav-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--mist-200);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--ink-950);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .nav-toggle svg {
+            width: 18px;
+            height: 18px;
         }
 
         .btn {
@@ -361,9 +397,40 @@
                 padding: 3rem 2rem;
             }
         }
+
+        @media (max-width: 839px) {
+            .nav-toggle {
+                display: inline-flex;
+            }
+
+            .nav {
+                display: none;
+                position: absolute;
+                top: calc(100% + 8px);
+                right: 0.75rem;
+                left: 0.75rem;
+                z-index: 50;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px;
+                border: 1px solid var(--mist-200);
+                border-radius: 12px;
+                background: #fff;
+                box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+            }
+
+            .nav.is-open {
+                display: flex;
+            }
+
+            .nav .btn {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
+    <div class="nav-scrim" data-nav-scrim aria-hidden="true"></div>
     <div class="container">
         <header class="header fade-up">
             <div class="header-inner">
@@ -375,7 +442,12 @@
                     </span>
                     <span>Lume</span>
                 </a>
-                <nav class="nav">
+                <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                </button>
+                <nav id="site-nav" class="nav">
                     <a href="{{ route('login') }}" class="btn btn-ghost">Sign In</a>
                     <a href="{{ route('login') }}" class="btn btn-dark">Get Started</a>
                 </nav>
@@ -447,5 +519,56 @@
             <p class="copyright">&copy; 2026 Lume Financial Tracker. All rights reserved.</p>
         </footer>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var toggle = document.querySelector('[data-nav-toggle]');
+            var nav = document.getElementById('site-nav');
+            var scrim = document.querySelector('[data-nav-scrim]');
+
+            if (!toggle || !nav) {
+                return;
+            }
+
+            function closeNav() {
+                nav.classList.remove('is-open');
+                toggle.setAttribute('aria-expanded', 'false');
+                if (scrim) {
+                    scrim.classList.remove('is-visible');
+                }
+            }
+
+            toggle.addEventListener('click', function () {
+                var isOpen = nav.classList.toggle('is-open');
+                toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                if (scrim) {
+                    scrim.classList.toggle('is-visible', isOpen);
+                }
+            });
+
+            nav.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', closeNav);
+            });
+
+            document.addEventListener('click', function (event) {
+                if (window.innerWidth >= 840) {
+                    return;
+                }
+
+                if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+                    closeNav();
+                }
+            });
+
+            if (scrim) {
+                scrim.addEventListener('click', closeNav);
+            }
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 840) {
+                    closeNav();
+                }
+            });
+        });
+    </script>
 </body>
 </html>
